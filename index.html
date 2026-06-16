@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Tecnologia — Crescimento Digital Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bordo:    #6B1A2A;
+    --bordo-dk: #4A1019;
+    --bordo-lt: #8C2336;
+    --gold:     #C9952A;
+    --gold-lt:  #E4B84A;
+    --cream:    #F8F4EF;
+    --cream-dk: #EDE6DC;
+    --ink:      #1C1410;
+    --ink-soft: #3D2B1F;
+    --muted:    #7A6A60;
+    --white:    #FFFFFF;
+    --line:     rgba(201,149,42,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248,244,239,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .3s;
+  }
+  header.scrolled { box-shadow: 0 4px 32px rgba(107,26,42,0.10); }
+
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 72px;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: .04em;
+    color: var(--bordo); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo span {
+    display: inline-block; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+    margin-bottom: 1px;
+  }
+
+  nav { display: flex; gap: 36px; }
+  nav a {
+    font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-soft);
+    text-decoration: none; transition: color .2s;
+  }
+  nav a:hover { color: var(--bordo); }
+
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 2px;
+    background: var(--bordo); color: var(--white);
+    font-size: 12px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background .25s, transform .2s;
+  }
+  .btn-wa:hover { background: var(--bordo-lt); transform: translateY(-1px); }
+
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .menu-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: var(--bordo); margin: 5px 0;
+    transition: .3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--bordo-dk);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,149,42,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(140,35,54,.4) 0%, transparent 70%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-lines::before, .hero-lines::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(201,149,42,.08);
+    border-radius: 50%;
+  }
+  .hero-lines::before { width: 700px; height: 700px; top: -200px; right: -200px; }
+  .hero-lines::after  { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+
+  .hero-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300; line-height: 1.1; letter-spacing: -.01em;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-lt); }
+
+  .hero p {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: rgba(255,255,255,.65); margin-bottom: 48px;
+    max-width: 440px;
+  }
+
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px; border-radius: 2px;
+    background: var(--gold); color: var(--ink);
+    font-size: 12px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background .25s, transform .2s, box-shadow .25s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-lt);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,149,42,.35);
+  }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px; border-radius: 2px;
+    border: 1px solid rgba(255,255,255,.25); color: var(--white);
+    font-size: 12px; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; text-decoration: none;
+    transition: border-color .25s, background .25s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,149,42,.08); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: rgba(255,255,255,.08); border-radius: 4px; overflow: hidden;
+  }
+  .stat {
+    background: rgba(107,26,42,.6);
+    padding: 32px 24px; text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; line-height: 1;
+    color: var(--gold-lt); display: block; margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: rgba(255,255,255,.5);
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 40px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 52px); font-weight: 300; line-height: 1.15;
+    color: var(--ink); margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--bordo); }
+
+  .section-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 560px;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ── SERVIÇOS ── */
+  #servicos { background: var(--white); }
+
+  .services-header { margin-bottom: 64px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--cream-dk);
+    border: 1px solid var(--cream-dk);
+    border-radius: 4px; overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 40px 36px;
+    transition: background .25s;
+    position: relative;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; left: 0; top: 40px; bottom: 40px;
+    width: 3px; background: var(--gold);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform .35s ease;
+  }
+  .service-card:hover { background: #FDFBF8; }
+  .service-card:hover::after { transform: scaleY(1); }
+
+  .service-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 500; color: var(--bordo);
+    margin-bottom: 6px; letter-spacing: .01em;
+  }
+  .service-card-sub {
+    font-size: 11px; font-weight: 500; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 28px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--cream-dk);
+  }
+
+  .price-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-bottom: 1px solid rgba(237,230,220,.6);
+  }
+  .price-row:last-child { border-bottom: none; }
+
+  .price-qty {
+    font-size: 14px; font-weight: 400; color: var(--ink-soft);
+  }
+  .price-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 500; color: var(--bordo);
+    letter-spacing: .01em;
+  }
+
+  /* ── CASOS DE SUCESSO ── */
+  #casos { background: var(--cream); }
+
+  .cases-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 64px;
+  }
+
+  .case-card {
+    background: var(--white); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 2px 20px rgba(107,26,42,.06);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(107,26,42,.12);
+  }
+
+  .case-visual {
+    display: grid; grid-template-columns: 1fr 1fr;
+    height: 220px; position: relative;
+  }
+  .case-before, .case-after {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    font-size: 10px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; padding: 16px 8px;
+  }
+  .case-before { background: #EDE6DC; color: var(--muted); }
+  .case-after  { background: var(--bordo-dk); color: rgba(255,255,255,.7); }
+
+  .case-avatar {
+    width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .case-before .case-avatar {
+    border: 3px solid rgba(122,106,96,.3);
+    filter: grayscale(60%) brightness(.9);
+  }
+  .case-after .case-avatar {
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,149,42,.35);
+    filter: none;
+  }
+  .case-avatar img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  .case-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; line-height: 1;
+  }
+  .case-before .case-num { color: var(--ink-soft); }
+  .case-after  .case-num { color: var(--gold-lt); }
+
+  .case-label {
+    font-size: 9px; letter-spacing: .14em; opacity: .7;
+  }
+
+  .case-divider {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--gold); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; z-index: 1;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+
+  .case-info { padding: 24px; }
+  .case-handle {
+    font-size: 13px; font-weight: 600; color: var(--bordo);
+    letter-spacing: .02em; margin-bottom: 4px;
+  }
+  .case-niche {
+    font-size: 11px; color: var(--muted); letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  /* ── COMO FUNCIONA ── */
+  #processo { background: var(--bordo-dk); }
+  #processo .section-title { color: var(--white); }
+  #processo .section-label { color: var(--gold); }
+  #processo .section-sub { color: rgba(255,255,255,.5); }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 64px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden;
+  }
+
+  .step {
+    padding: 48px 36px;
+    background: rgba(74,16,25,.5);
+    border-bottom: 3px solid transparent;
+    transition: background .3s, border-color .3s;
+  }
+  .step:hover { background: rgba(107,26,42,.7); border-bottom-color: var(--gold); }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300; line-height: 1;
+    color: rgba(201,149,42,.25); display: block; margin-bottom: 20px;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--white);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 14px; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,.5);
+  }
+
+  /* ── BENEFÍCIOS ── */
+  #beneficios { background: var(--cream); }
+
+  .benefits-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: start; margin-top: 64px;
+  }
+
+  .benefit-list { display: flex; flex-direction: column; gap: 0; }
+
+  .benefit-item {
+    padding: 28px 0; border-bottom: 1px solid var(--cream-dk);
+    display: flex; gap: 24px; align-items: flex-start;
+    transition: padding-left .3s;
+  }
+  .benefit-item:hover { padding-left: 8px; }
+  .benefit-item:first-child { border-top: 1px solid var(--cream-dk); }
+
+  .benefit-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 2px; background: var(--bordo);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .benefit-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+
+  .benefit-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 6px;
+  }
+  .benefit-text p {
+    font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--muted);
+  }
+
+  .benefits-aside {
+    background: var(--bordo); border-radius: 4px; padding: 48px 40px;
+    position: sticky; top: 100px;
+  }
+  .benefits-aside-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; line-height: 1.2;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .benefits-aside-title em { font-style: italic; color: var(--gold-lt); }
+  .benefits-aside p {
+    font-size: 14px; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,.6); margin-bottom: 36px;
+  }
+
+  .aside-stat { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .aside-stat:last-of-type { border-bottom: none; }
+  .aside-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; color: var(--gold-lt); line-height: 1; display: block;
+  }
+  .aside-stat-label { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: .06em; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--white); }
+
+  .faq-layout {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 80px;
+    align-items: start; margin-top: 64px;
+  }
+
+  .faq-sticky { position: sticky; top: 100px; }
+
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .faq-item {
+    border: 1px solid var(--cream-dk); border-radius: 4px; overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%; padding: 24px; display: flex; justify-content: space-between; align-items: center;
+    background: var(--white); border: none; cursor: pointer; text-align: left;
+    transition: background .2s;
+  }
+  .faq-q:hover { background: #FDFBF8; }
+
+  .faq-q-text {
+    font-size: 15px; font-weight: 500; color: var(--ink); letter-spacing: .01em;
+  }
+
+  .faq-icon {
+    width: 20px; height: 20px; color: var(--gold); transition: transform .3s;
+  }
+  .faq-icon svg { width: 100%; height: 100%; stroke: currentColor; }
+
+  .faq-a {
+    padding: 0 24px 24px; font-size: 14px; font-weight: 300; line-height: 1.7;
+    color: var(--muted); display: none;
+  }
+
+  .faq-item.active .faq-a { display: block; }
+  .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+  /* ── CTA FINAL ── */
+  .final-cta {
+    background: var(--bordo-dk); text-align: center; padding: 120px 40px;
+    position: relative; overflow: hidden;
+  }
+  .final-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(201,149,42,.15) 0%, transparent 70%);
+  }
+
+  .cta-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 64px); font-weight: 300; line-height: 1.1;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-lt); }
+
+  .cta-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: rgba(255,255,255,.6); margin-bottom: 48px;
+  }
+
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 64px 40px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .logo { color: var(--cream); margin-bottom: 16px; }
+  .footer-brand p {
+    font-size: 13px; font-weight: 300; line-height: 1.8;
+    color: rgba(255,255,255,.4); max-width: 280px;
+  }
+
+  .footer-col h5 {
+    font-size: 11px; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-col a, .footer-col p {
+    display: block; font-size: 13px; font-weight: 300;
+    color: rgba(255,255,255,.45); text-decoration: none;
+    margin-bottom: 10px; transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p {
+    font-size: 12px; color: rgba(255,255,255,.25); font-weight: 300;
+  }
+  .footer-bottom a {
+    font-size: 12px; color: rgba(255,255,255,.25); text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-bottom a:hover { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .gold-line { width: 48px; height: 2px; background: var(--gold); margin: 20px 0; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    header { padding: 0; }
+    .header-inner { padding: 0 20px; }
+    nav, .btn-wa { display: none; }
+    .menu-toggle { display: block; }
+
+    section { padding: 64px 20px; }
+    .hero { padding: 100px 20px 64px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .benefits-layout { grid-template-columns: 1fr; gap: 40px; }
+    .benefits-aside { position: static; }
+    .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    .faq-sticky { position: static; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-stats { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .cta-btns, .hero-ctas { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">Word Tecnologia <span></span></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#casos">Resultados</a>
+      <a href="#processo">Processo</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://wa.me/5584999410427" target="_blank" class="btn-wa">Falar no WhatsApp</a>
+    <button class="menu-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Crescimento Digital Premium</div>
+      <h1>Sua presença digital no próximo <em>nível</em></h1>
+      <p>Seguidores reais, curtidas expressivas e visibilidade que transforma. A Word Tecnologia entrega resultados mensuráveis com velocidade e discrição.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5584999410427" target="_blank" class="btn-primary">Iniciar Agora</a>
+        <a href="#servicos" class="btn-outline">Ver Tabela de Preços</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10K+</span>
+        <span class="stat-label">Clientes Ativos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Satisfação</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24h</span>
+        <span class="stat-label">Entrega Rápida</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5M+</span>
+        <span class="stat-label">Seguidores Entregues</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3 anos</span>
+        <span class="stat-label">No Mercado</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Seguro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="section-label">Tabela de Serviços</div>
+      <h2 class="section-title">Escolha o pacote <em>ideal</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">Preços diretos, sem taxas ocultas. Selecione a quantidade desejada e entre em contato via WhatsApp para confirmar o pedido.</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- Seguidores Mundiais -->
+      <div class="service-card reveal">
+        <div class="service-card-title">Seguidores Mundiais</div>
+        <div class="service-card-sub">Perfis Globais</div>
+        <div class="price-row"><span class="price-qty">200 seguidores</span><span class="price-val">R$ 9,50</span></div>
+        <div class="price-row"><span class="price-qty">500 seguidores</span><span class="price-val">R$ 16,00</span></div>
+        <div class="price-row"><span class="price-qty">700 seguidores</span><span class="price-val">R$ 19,50</span></div>
+        <div class="price-row"><span class="price-qty">1.000 seguidores</span><span class="price-val">R$ 29,00</span></div>
+        <div class="price-row"><span class="price-qty">2.000 seguidores</span><span class="price-val">R$ 55,00</span></div>
+        <div class="price-row"><span class="price-qty">3.000 seguidores</span><span class="price-val">R$ 65,00</span></div>
+        <div class="price-row"><span class="price-qty">4.000 seguidores</span><span class="price-val">R$ 75,00</span></div>
+        <div class="price-row"><span class="price-qty">5.000 seguidores</span><span class="price-val">R$ 89,00</span></div>
+        <div class="price-row"><span class="price-qty">10.000 seguidores</span><span class="price-val">R$ 163,00</span></div>
+      </div>
+
+      <!-- Seguidores Brasileiros -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-card-title">Seguidores Brasileiros</div>
+        <div class="service-card-sub">Perfis Nacionais</div>
+        <div class="price-row"><span class="price-qty">100 seguidores</span><span class="price-val">R$ 9,00</span></div>
+        <div class="price-row"><span class="price-qty">200 seguidores</span><span class="price-val">R$ 15,00</span></div>
+        <div class="price-row"><span class="price-qty">500 seguidores</span><span class="price-val">R$ 32,00</span></div>
+        <div class="price-row"><span class="price-qty">1.000 seguidores</span><span class="price-val">R$ 64,00</span></div>
+      </div>
+
+      <!-- Curtidas Brasileiras -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-card-title">Curtidas Brasileiras</div>
+        <div class="service-card-sub">Engajamento Nacional</div>
+        <div class="price-row"><span class="price-qty">500 curtidas</span><span class="price-val">R$ 15,00</span></div>
+        <div class="price-row"><span class="price-qty">1.000 curtidas</span><span class="price-val">R$ 26,00</span></div>
+      </div>
+
+      <!-- Curtidas Mundiais -->
+      <div class="service-card reveal">
+        <div class="service-card-title">Curtidas Mundiais</div>
+        <div class="service-card-sub">Engajamento Global</div>
+        <div class="price-row"><span class="price-qty">1.000 curtidas</span><span class="price-val">R$ 13,00</span></div>
+        <div class="price-row"><span class="price-qty">10.000 curtidas</span><span class="price-val">R$ 38,00</span></div>
+        <div class="price-row"><span class="price-qty">20.000 curtidas</span><span class="price-val">R$ 53,00</span></div>
+        <div class="price-row"><span class="price-qty">50.000 curtidas</span><span class="price-val">R$ 78,00</span></div>
+      </div>
+
+      <!-- Visualizações Reels -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-card-title">Visualizações Reels</div>
+        <div class="service-card-sub">Instagram — Reels</div>
+        <div class="price-row"><span class="price-qty">2.000 views</span><span class="price-val">R$ 8,00</span></div>
+        <div class="price-row"><span class="price-qty">5.000 views</span><span class="price-val">R$ 13,00</span></div>
+        <div class="price-row"><span class="price-qty">10.000 views</span><span class="price-val">R$ 25,00</span></div>
+        <div class="price-row"><span class="price-qty">20.000 views</span><span class="price-val">R$ 35,00</span></div>
+        <div class="price-row"><span class="price-qty">50.000 views</span><span class="price-val">R$ 55,00</span></div>
+      </div>
+
+      <!-- Alcance de Métricas -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-card-title">Alcance de Métricas</div>
+        <div class="service-card-sub">Impressões e Alcance</div>
+        <div class="price-row"><span class="price-qty">2.000 alcance</span><span class="price-val">R$ 10,00</span></div>
+        <div class="price-row"><span class="price-qty">5.000 alcance</span><span class="price-val">R$ 20,00</span></div>
+        <div class="price-row"><span class="price-qty">10.000 alcance</span><span class="price-val">R$ 30,00</span></div>
+      </div>
+
+      <!-- Comentários Brasileiros — span full width -->
+      <div class="service-card reveal" style="grid-column: 1 / -1; max-width: 400px;">
+        <div class="service-card-title">Comentários Brasileiros</div>
+        <div class="service-card-sub">Comentários Reais em PT-BR</div>
+        <div class="price-row"><span class="price-qty">30 comentários</span><span class="price-val">R$ 27,00</span></div>
+        <div class="price-row"><span class="price-qty">50 comentários</span><span class="price-val">R$ 47,00</span></div>
+        <div class="price-row"><span class="price-qty">70 comentários</span><span class="price-val">R$ 60,00</span></div>
+        <div class="price-row"><span class="price-qty">100 comentários</span><span class="price-val">R$ 75,00</span></div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top: 48px;" class="reveal">
+      <a href="https://wa.me/5584999410427" target="_blank" class="btn-primary">Solicitar Orçamento via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS DE SUCESSO -->
+<section id="casos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Casos de Sucesso</div>
+      <h2 class="section-title">Resultados que <em>falam</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">Perfis reais que transformaram sua presença digital com os serviços da Word Tecnologia.</p>
+    </div>
+    <div class="cases-grid">
+
+      <!-- CASO 1 — @ana_nutricao -->
+      <div class="case-card reveal">
+        <div class="case-visual">
+          <div class="case-before">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/FpaEantKqlTihbZR.png" alt="Ana — antes" loading="lazy">
+            </div>
+            <span class="case-num">312</span>
+            <span class="case-label">seguidores</span>
+            <span>Antes</span>
+          </div>
+          <div class="case-after">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/FpaEantKqlTihbZR.png" alt="Ana — depois" loading="lazy">
+            </div>
+            <span class="case-num">12,4K</span>
+            <span class="case-label">seguidores</span>
+            <span>Depois</span>
+          </div>
+          <div class="case-divider">+</div>
+        </div>
+        <div class="case-info">
+          <div class="case-handle">@ana_nutricao</div>
+          <div class="case-niche">Nutrição e Saúde</div>
+        </div>
+      </div>
+
+      <!-- CASO 2 — @studio.fits -->
+      <div class="case-card reveal reveal-delay-1">
+        <div class="case-visual">
+          <div class="case-before">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/enXKvaaCmotoVzuC.png" alt="Camila — antes" loading="lazy">
+            </div>
+            <span class="case-num">540</span>
+            <span class="case-label">seguidores</span>
+            <span>Antes</span>
+          </div>
+          <div class="case-after">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/enXKvaaCmotoVzuC.png" alt="Camila — depois" loading="lazy">
+            </div>
+            <span class="case-num">28,7K</span>
+            <span class="case-label">seguidores</span>
+            <span>Depois</span>
+          </div>
+          <div class="case-divider">+</div>
+        </div>
+        <div class="case-info">
+          <div class="case-handle">@studio.fits</div>
+          <div class="case-niche">Moda e Estilo</div>
+        </div>
+      </div>
+
+      <!-- CASO 3 — @lucas.arquiteto -->
+      <div class="case-card reveal reveal-delay-2">
+        <div class="case-visual">
+          <div class="case-before">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/uOcYUpaDdXFzYcxv.png" alt="Lucas — antes" loading="lazy">
+            </div>
+            <span class="case-num">890</span>
+            <span class="case-label">seguidores</span>
+            <span>Antes</span>
+          </div>
+          <div class="case-after">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/uOcYUpaDdXFzYcxv.png" alt="Lucas — depois" loading="lazy">
+            </div>
+            <span class="case-num">41,2K</span>
+            <span class="case-label">seguidores</span>
+            <span>Depois</span>
+          </div>
+          <div class="case-divider">+</div>
+        </div>
+        <div class="case-info">
+          <div class="case-handle">@lucas.arquiteto</div>
+          <div class="case-niche">Arquitetura e Design</div>
+        </div>
+      </div>
+
+      <!-- CASO 4 — @bella.estetica -->
+      <div class="case-card reveal">
+        <div class="case-visual">
+          <div class="case-before">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/mNphyyCUkfzzwCGB.png" alt="Bella — antes" loading="lazy">
+            </div>
+            <span class="case-num">215</span>
+            <span class="case-label">seguidores</span>
+            <span>Antes</span>
+          </div>
+          <div class="case-after">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/mNphyyCUkfzzwCGB.png" alt="Bella — depois" loading="lazy">
+            </div>
+            <span class="case-num">19,8K</span>
+            <span class="case-label">seguidores</span>
+            <span>Depois</span>
+          </div>
+          <div class="case-divider">+</div>
+        </div>
+        <div class="case-info">
+          <div class="case-handle">@bella.estetica</div>
+          <div class="case-niche">Beleza e Estética</div>
+        </div>
+      </div>
+
+      <!-- CASO 5 — @chef.rodrigo -->
+      <div class="case-card reveal reveal-delay-1">
+        <div class="case-visual">
+          <div class="case-before">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/cbJPAlNSWMLEnhaS.png" alt="Rodrigo — antes" loading="lazy">
+            </div>
+            <span class="case-num">1,2K</span>
+            <span class="case-label">seguidores</span>
+            <span>Antes</span>
+          </div>
+          <div class="case-after">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/cbJPAlNSWMLEnhaS.png" alt="Rodrigo — depois" loading="lazy">
+            </div>
+            <span class="case-num">67,5K</span>
+            <span class="case-label">seguidores</span>
+            <span>Depois</span>
+          </div>
+          <div class="case-divider">+</div>
+        </div>
+        <div class="case-info">
+          <div class="case-handle">@chef.rodrigo</div>
+          <div class="case-niche">Gastronomia</div>
+        </div>
+      </div>
+
+      <!-- CASO 6 — @drcarolina.med -->
+      <div class="case-card reveal reveal-delay-2">
+        <div class="case-visual">
+          <div class="case-before">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/IOKefoxlZdKpwPIU.png" alt="Carolina — antes" loading="lazy">
+            </div>
+            <span class="case-num">430</span>
+            <span class="case-label">seguidores</span>
+            <span>Antes</span>
+          </div>
+          <div class="case-after">
+            <div class="case-avatar">
+              <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663131487168/IOKefoxlZdKpwPIU.png" alt="Carolina — depois" loading="lazy">
+            </div>
+            <span class="case-num">33,1K</span>
+            <span class="case-label">seguidores</span>
+            <span>Depois</span>
+          </div>
+          <div class="case-divider">+</div>
+        </div>
+        <div class="case-info">
+          <div class="case-handle">@drcarolina.med</div>
+          <div class="case-niche">Medicina e Saúde</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="processo">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Como Funciona</div>
+      <h2 class="section-title" style="color:var(--white)">Processo <em>simples</em>, resultado certo</h2>
+      <div class="gold-line"></div>
+      <p class="section-sub">Do primeiro contato à entrega, cada etapa foi desenhada para ser clara, rápida e eficiente.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <div class="step-title">Escolha o Serviço</div>
+        <p class="step-desc">Acesse a tabela de serviços e selecione o pacote que melhor atende ao seu objetivo de crescimento.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <span class="step-num">02</span>
+        <div class="step-title">Entre em Contato</div>
+        <p class="step-desc">Envie uma mensagem via WhatsApp com o serviço desejado e o @ do seu perfil.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="step-num">03</span>
+        <div class="step-title">Confirmação do Pedido</div>
+        <p class="step-desc">Nossa equipe confirma o pedido, orienta sobre o pagamento e valida as informações.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">04</span>
+        <div class="step-title">Pagamento Seguro</div>
+        <p class="step-desc">Realize o pagamento via PIX de forma rápida e com total segurança.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <span class="step-num">05</span>
+        <div class="step-title">Processamento</div>
+        <p class="step-desc">Iniciamos a entrega imediatamente após a confirmação do pagamento, de forma natural e gradual.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="step-num">06</span>
+        <div class="step-title">Acompanhamento</div>
+        <p class="step-desc">Você acompanha o crescimento em tempo real. Nossa equipe está disponível para suporte a qualquer momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section id="beneficios">
+  <div class="container">
+    <div class="benefits-layout">
+      <div>
+        <div class="section-label reveal">Por Que Nos Escolher</div>
+        <h2 class="section-title reveal">Diferenciais que <em>importam</em></h2>
+        <div class="gold-line reveal"></div>
+        <div class="benefit-list">
+          <div class="benefit-item reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1.177-7.86l-2.765-2.767L7 12.431l3.119 3.121a1 1 0 0 0 1.414 0l5.952-5.95-1.062-1.062-5.6 5.6z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h4>Entrega Garantida</h4>
+              <p>Todos os pedidos são processados e entregues conforme solicitado. Garantimos a quantidade contratada ou devolvemos seu investimento.</p>
+            </div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.055 13H5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2 1 1 0 0 1 1 1v2.945M8 3.935V5.5A2.5 2.5 0 0 0 10.5 8h.5a2 2 0 0 1 2 2 2 2 0 0 0 4 0 2 2 0 0 1 2-2h1.064M15 20.488V18a2 2 0 0 1 2-2h3.064M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h4>Perfis Reais e Ativos</h4>
+              <p>Trabalhamos com perfis verificados e ativos, garantindo interações que o algoritmo do Instagram reconhece como legítimas.</p>
+            </div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h4>Velocidade de Entrega</h4>
+              <p>A maioria dos pedidos é iniciada em até 30 minutos após a confirmação. Entrega gradual para máxima naturalidade.</p>
+            </div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h4>Privacidade Total</h4>
+              <p>Não solicitamos senha. Seus dados são tratados com máxima confidencialidade e seus pedidos não são divulgados.</p>
+            </div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-5 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h4>Suporte Dedicado</h4>
+              <p>Nossa equipe está disponível via WhatsApp todos os dias para tirar dúvidas, acompanhar pedidos e oferecer suporte pós-entrega.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-aside reveal">
+        <div class="benefits-aside-title">Crescimento que <em>transforma</em></div>
+        <p>Uma presença digital forte abre portas, gera credibilidade e converte visitantes em clientes. Invista no ativo mais valioso da era digital.</p>
+        <div class="aside-stat">
+          <span class="aside-stat-num">97%</span>
+          <span class="aside-stat-label">dos pedidos entregues no prazo</span>
+        </div>
+        <div class="aside-stat">
+          <span class="aside-stat-num">48h</span>
+          <span class="aside-stat-label">tempo médio de entrega completa</span>
+        </div>
+        <div class="aside-stat">
+          <span class="aside-stat-num">Zero</span>
+          <span class="aside-stat-label">senha solicitada, privacidade garantida</span>
+        </div>
+        <a href="https://wa.me/5584999410427" target="_blank" class="btn-primary" style="display:inline-flex; margin-top:8px;">Falar com Especialista</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-sticky">
+        <div class="section-label reveal">Dúvidas Frequentes</div>
+        <h2 class="section-title reveal">Tem alguma <em>dúvida?</em></h2>
+        <div class="gold-line reveal"></div>
+        <p class="section-sub reveal">Respondemos as perguntas mais comuns. Se não encontrar o que procura, fale conosco via WhatsApp.</p>
+        <br>
+        <a href="https://wa.me/5584999410427" target="_blank" class="btn-primary reveal" style="display:inline-flex; margin-top: 24px;">Tirar Dúvidas no WhatsApp</a>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Os seguidores são reais ou bots?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">Trabalhamos com perfis ativos e verificados que o algoritmo do Instagram reconhece como engajamento legítimo. A entrega é gradual e natural, sem risco de suspensão do perfil.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Preciso fornecer minha senha?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">Nunca. Para iniciar qualquer serviço, basta informar o @ do seu perfil (que deve estar público durante a entrega). Nenhuma senha ou acesso à conta é necessário.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Qual o prazo de entrega?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">O processo é iniciado em até 30 minutos após a confirmação do pagamento. A entrega completa varia de algumas horas a 48 horas, dependendo do volume do pacote contratado.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Como realizo o pagamento?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">Aceitamos pagamentos via PIX, o método mais rápido e seguro disponível no Brasil. Após a confirmação do pedido via WhatsApp, enviamos os dados para pagamento.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Meu perfil precisa estar público?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">Sim. Para serviços de seguidores e curtidas, o perfil precisa permanecer público durante o período de entrega. Após a conclusão, você pode retornar ao modo privado se desejar.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">E se eu não receber o que foi prometido?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">Garantimos 100% da entrega contratada. Caso haja qualquer divergência, reprocessamos o pedido sem custo adicional. A sua satisfação é nossa prioridade e compromisso.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span class="faq-q-text">Posso pedir mais de um serviço ao mesmo tempo?</span>
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq-a">Com certeza. Você pode montar pacotes personalizados com seguidores, curtidas e visualizações para um crescimento equilibrado e mais potente do seu perfil.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final-cta">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">Pronto para o próximo <em>nível?</em></h2>
+    <p class="cta-sub">Junte-se a milhares de perfis que já transformaram sua presença digital. Resultados rápidos, seguros e garantidos.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5584999410427" target="_blank" class="btn-primary">Começar Crescimento</a>
+      <a href="#header" class="btn-outline">Voltar ao Topo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">Word Tecnologia <span></span></a>
+        <p>Soluções premium de crescimento digital. Transformando autoridade em resultados reais desde 2021.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <a href="#servicos">Serviços</a>
+        <a href="#casos">Resultados</a>
+        <a href="#processo">Processo</a>
+        <a href="#beneficios">Benefícios</a>
+      </div>
+      <div class="footer-col">
+        <h5>Suporte</h5>
+        <a href="https://wa.me/5584999410427" target="_blank">WhatsApp</a>
+        <a href="#faq">FAQ</a>
+        <p>Atendimento: Seg-Sáb, 08h-20h</p>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Privacidade</a>
+        <p>© 2024 Word Tecnologia</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Desenvolvido com excelência por Word Tecnologia.</p>
+      <div>
+        <a href="#">Instagram</a> &nbsp; | &nbsp;
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal animations on scroll
+  const observerOptions = { threshold: 0.15 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // FAQ Toggle
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+
+      // Close all other FAQ items
+      document.querySelectorAll('.faq-item').forEach(otherItem => {
+        otherItem.classList.remove('active');
+      });
+
+      // Toggle current item
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // Mobile Menu Toggle (Simplified)
+  const menuBtn = document.querySelector('.menu-toggle');
+  menuBtn.addEventListener('click', () => {
+    alert('Menu mobile em desenvolvimento. Por favor, use a navegação principal ou entre em contato via WhatsApp.');
+  });
+</script>
+
+</body>
+</html>
